@@ -187,7 +187,7 @@ const Research = () => {
   return (
     <div className="w-full bg-transparent text-white">
       {/* Research hero: integrated city illustration */}
-      <section className="relative isolate w-full min-h-[620px] overflow-hidden bg-[#101514]">
+      <section className="relative isolate w-full overflow-hidden bg-[#101514]">
 {/* <img src={`${import.meta.env.BASE_URL}research-city.png`} alt="" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right" /> */}        <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
@@ -205,10 +205,10 @@ const Research = () => {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-16 lg:pt-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-10">
           <motion.div
             variants={textVariant()}
-            className="max-w-[560px]"
+            className="max-w-[1100px]"
           >
             <p className={sectionLabelClass}>
               M³TFluiD Lab / Research
