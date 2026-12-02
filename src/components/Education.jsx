@@ -25,7 +25,7 @@ const introductions = {
   },
 };
 
-function ProjectIntroduction({ introduction }) {
+function ProjectIntroduction({ introduction, image }) {
   if (!introduction) return null;
 
   return (
@@ -44,6 +44,19 @@ function ProjectIntroduction({ introduction }) {
             <dd className="text-[#C3D4CA]">{introduction.deliverable}</dd>
           </div>
         </dl>
+        {image && (
+  <figure className="mt-5">
+    <img
+      src={image}
+      alt="Senior design project team"
+      loading="lazy"
+      className="w-full rounded-xl border border-white/10"
+    />
+    <figcaption className="mt-2 text-xs text-[#AFC8BF]">
+      Senior Design Team | AY 2026–27
+    </figcaption>
+  </figure>
+)}
         {introduction.doeReference && (
           <a className="mt-4 inline-block text-sm text-[#83D9BD] underline" href={introduction.doeReference}>
             DOE environmental review for MECC 2027
@@ -92,7 +105,7 @@ export default function Education() {
         <h2 id="projects-title" className="text-3xl font-bold text-[#42C9A3]">Senior Design</h2>
         <p className="mt-4 text-[16px] leading-8 text-[#C3D4CA]">Selected team projects apply engineering analysis through collaborative design. The examples below include senior design projects and related student design competitions.</p>
         <div role="group" aria-label="Filter student projects" className="mt-5 flex flex-wrap gap-3">{["All projects", "Ongoing", "Past project"].map(value => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${filter === value ? "border-[#42C9A3] bg-[#42C9A3]/15 text-white" : "border-white/20 text-[#C3D4CA] hover:border-[#42C9A3]"}`}>{value === "Past project" ? "Past projects" : value}</button>)}</div>
-        <div className="mt-4 grid items-start gap-4 md:grid-cols-2">{visible.map(item => <article key={item.id} className="rounded-2xl border border-white/10 bg-[#101715] p-4"><div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#66CDA8]"><span>{item.period}</span><span>{item.status}</span></div><h3 className="mt-2 text-lg font-semibold">{item.title}</h3><p className="mt-1 text-sm text-[#AFC8BF]">{item.context}</p><p className="mt-2 text-[15px] leading-6 text-[#C3D4CA]">{item.description}</p><p className="mt-2 text-sm text-[#C3D4CA]">{item.participants} student participants</p><div className="mt-2 flex flex-wrap gap-2">{item.skills.map(skill => <span key={skill} className="rounded-full border border-[#42C9A3]/25 px-3 py-1 text-xs leading-4 text-[#A9DDCA]">{skill}</span>)}</div><ProjectIntroduction introduction={introductions[item.id]} /></article>)}</div>
+        <div className="mt-4 grid items-start gap-4 md:grid-cols-2">{visible.map(item => <article key={item.id} className="rounded-2xl border border-white/10 bg-[#101715] p-4"><div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#66CDA8]"><span>{item.period}</span><span>{item.status}</span></div><h3 className="mt-2 text-lg font-semibold">{item.title}</h3><p className="mt-1 text-sm text-[#AFC8BF]">{item.context}</p><p className="mt-2 text-[15px] leading-6 text-[#C3D4CA]">{item.description}</p><p className="mt-2 text-sm text-[#C3D4CA]">{item.participants} student participants</p><div className="mt-2 flex flex-wrap gap-2">{item.skills.map(skill => <span key={skill} className="rounded-full border border-[#42C9A3]/25 px-3 py-1 text-xs leading-4 text-[#A9DDCA]">{skill}</span>)}</div><ProjectIntroduction introduction={introductions[item.id]} image={item.image}/></article>)}</div>
       </section>
 
       <SummerPrograms />

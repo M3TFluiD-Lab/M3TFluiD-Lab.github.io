@@ -489,6 +489,7 @@ export const educationProjects = [
     context: "AFRL HERCULES / Mechanical & Chemical Engineering",
     description: "An interdisciplinary design team studying chemical reactions and transport in chemical vapor deposition through CFD modeling.",
     skills: ["Reacting flows", "CFD", "Advanced manufacturing"],
+    image: "/education/senior-design-afrl-hercules-2026.jpg",
   },
   {
     id: "etap", title: "Hybrid Energy Systems for EV Charging",

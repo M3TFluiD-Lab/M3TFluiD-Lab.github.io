@@ -188,8 +188,7 @@ const Research = () => {
     <div className="w-full bg-transparent text-white">
       {/* Research hero: integrated city illustration */}
       <section className="relative isolate w-full min-h-[620px] overflow-hidden bg-[#101514]">
-        <img src={`${import.meta.env.BASE_URL}research-city.png`} alt="" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right" />
-        <div
+{/* <img src={`${import.meta.env.BASE_URL}research-city.png`} alt="" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-right" /> */}        <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
